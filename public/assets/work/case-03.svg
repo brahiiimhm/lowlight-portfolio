@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Blackout index card with a Signal green numeral four">
+  <defs>
+    <radialGradient id="glow" cx="82%" cy="88%" r="65%">
+      <stop offset="0" stop-color="#2A1A12"/>
+      <stop offset="0.3" stop-color="#231510"/>
+      <stop offset="0.62" stop-color="#150E0B"/>
+      <stop offset="1" stop-color="#09090B"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <text x="72" y="96" fill="#958F86" font-family="Consolas, monospace" font-size="24" letter-spacing="4">STEP 04 / 04</text>
+  <text x="600" y="540" text-anchor="middle" fill="#A8F0D0" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="430" letter-spacing="-24">4</text>
+  <text x="600" y="756" text-anchor="middle" fill="#F3EFE6" font-family="Arial, sans-serif" font-weight="700" font-size="72" letter-spacing="-2">Speak with confidence</text>
+  <rect x="556" y="806" width="88" height="8" rx="4" fill="#A8F0D0"/>
+  <text x="600" y="862" text-anchor="middle" fill="#958F86" font-family="Consolas, monospace" font-size="22" letter-spacing="4">AND HONEST</text>
+</svg>

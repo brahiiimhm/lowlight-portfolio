@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------- Fonts */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/assets/fonts/BricolageGrotesque-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/assets/fonts/BricolageGrotesque-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/assets/fonts/InstrumentSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/assets/fonts/InstrumentSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/assets/fonts/Fraunces-Italic-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/assets/fonts/DMMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------- Tokens */
+/* Defaults mirror src/config/siteConfig.ts; applySiteTheme() overwrites these at runtime. */
+:root {
+  --color-bg: #09090b;
+  --color-surface: #14100e;
+  --color-surface-raised: #1e1713;
+  --color-accent: #a8f0d0;
+  --color-accent-ink: #09090b;
+  --color-text: #f3efe6;
+  --color-muted: #958f86;
+  --color-border: rgba(243, 239, 230, 0.14);
+  --color-warm: #c58c68;
+  --color-warm-deep: #2a1a12;
+
+  --font-display: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+  --font-body: 'Instrument Sans', Arial, sans-serif;
+  --font-accent: 'Fraunces', Georgia, serif;
+  --font-mono: 'DM Mono', Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-bg font-body text-text antialiased;
+    font-weight: 500;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  #root {
+    overflow-x: clip;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+
+  * {
+    scrollbar-color: var(--color-muted) var(--color-bg);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28 lg:py-36;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-muted;
+  }
+
+  .display-title {
+    @apply font-display font-bold leading-[0.9] tracking-[-0.045em] text-text;
+  }
+
+  .accent-italic {
+    @apply font-accent font-semibold italic tracking-[-0.02em];
+  }
+
+  .highlight-out {
+    @apply relative inline-block;
+    isolation: isolate;
+  }
+
+  .highlight-out::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -0.24em;
+    right: -0.34em;
+    bottom: 0.02em;
+    height: 0.32em;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--color-accent) 46%, transparent);
+    transform: rotate(-0.8deg);
+  }
+
+  .hanging-quote {
+    position: absolute;
+    left: -0.62em;
+    top: 0;
+    color: var(--color-accent);
+    line-height: inherit;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-body text-sm font-semibold transition duration-300 ease-editorial sm:text-[0.95rem];
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-accent-ink hover:-translate-y-0.5 hover:bg-text active:translate-y-0;
+    box-shadow: 0 14px 34px -16px color-mix(in srgb, var(--color-accent) 70%, var(--color-bg));
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-transparent text-text hover:-translate-y-0.5 hover:border-accent hover:text-accent active:translate-y-0;
+    box-shadow: 0 14px 34px -20px color-mix(in srgb, var(--color-warm) 42%, transparent);
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-surface;
+    box-shadow: 0 22px 48px -32px color-mix(in srgb, var(--color-warm) 40%, transparent);
+  }
+
+  .header-glass {
+    background-color: var(--color-bg);
+    background-color: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  }
+
+  .glass-pill {
+    background-color: var(--color-bg);
+    background-color: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  }
+
+  .hero-shade {
+    /* Eased radial stops instead of a linear ramp. */
+    background: radial-gradient(
+      120% 82% at 50% 100%,
+      color-mix(in srgb, var(--color-bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 68%, transparent) 18%,
+      color-mix(in srgb, var(--color-bg) 36%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg) 12%, transparent) 58%,
+      transparent 74%
+    );
+    opacity: 0.66;
+  }
+
+  .hover-accent-border:hover {
+    border-color: var(--color-accent);
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  .group:hover .group-hover-line {
+    background-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  .hairline {
+    @apply border-t border-border;
+  }
+
+  .arrow-mark {
+    @apply inline-block transition-transform duration-300 ease-editorial;
+  }
+
+  a:hover .arrow-mark,
+  button:hover .arrow-mark {
+    @apply translate-x-1;
+  }
+
+  /* One authored scroll reveal on the wrapper, so overlapping children fade as a group. */
+  .reveal {
+    opacity: 1;
+  }
+
+  .reveal .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-in cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 32%;
+      }
+      @keyframes reveal-in {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 24px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+    }
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-variant-numeric: slashed-zero;
+    font-feature-settings: 'zero' 1;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}

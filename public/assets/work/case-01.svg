@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Editorial cover with the word waffling in italic serif">
+  <defs>
+    <radialGradient id="warm" cx="78%" cy="14%" r="85%">
+      <stop offset="0" stop-color="#C58C68"/>
+      <stop offset="0.24" stop-color="#8A5A3E"/>
+      <stop offset="0.46" stop-color="#5A3A28"/>
+      <stop offset="0.7" stop-color="#2A1A12"/>
+      <stop offset="1" stop-color="#09090B"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="50%" cy="100%" r="85%">
+      <stop offset="0" stop-color="#09090B" stop-opacity="0.8"/>
+      <stop offset="0.35" stop-color="#09090B" stop-opacity="0.52"/>
+      <stop offset="0.65" stop-color="#09090B" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#warm)"/>
+  <rect width="1200" height="900" fill="url(#shade)"/>
+  <text x="72" y="92" fill="#958F86" font-family="Consolas, monospace" font-size="24" letter-spacing="4">HOOK · HERO STACK</text>
+  <text x="600" y="520" text-anchor="middle" fill="#F3EFE6" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="230" letter-spacing="-8">waffling</text>
+  <rect x="516" y="600" width="168" height="10" rx="5" fill="#A8F0D0"/>
+  <text x="600" y="812" text-anchor="middle" fill="#F3EFE6" font-family="Arial, sans-serif" font-weight="600" font-size="58" letter-spacing="-1">to close them</text>
+  <circle cx="1090" cy="820" r="10" fill="#A8F0D0"/>
+</svg>
