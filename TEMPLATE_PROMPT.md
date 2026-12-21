@@ -16,6 +16,8 @@ You are updating my portfolio website template to a new brand.
    - Keep the existing `SiteConfig` type from `src/config/types.ts`; do not change component code unless a field is truly missing.
    - Every brand name, tagline, link, metric, service, case study, process step, about paragraph, CTA, footer item, and UI label must come from the sheet. Do not invent claims or metrics.
    - Set `theme.colors` and `theme.fonts` from the sheet's colour and font tables, and set `seo.themeColor` equal to `theme.colors.bg`.
+   - Set `whatsapp.number` (digits with country code), `whatsapp.message`, and `whatsapp.ctaLabel` from the sheet. If the sheet leaves the number blank, keep the existing placeholder and flag it in your report.
+   - Set the contact form and admin labels from `cta.form.*` and `admin.*` in the sheet; keep their structure and validation messages intact.
    - Set `isPlaceholder: true` on case studies only when the sheet marks them as sample work.
 3. Update theme layer to match the new config:
    - In `src/index.css`, replace the default `:root` `--color-*` and `--font-*` values with the new tokens. Keep the semantic variable names unchanged. Keep the `@font-face` blocks aligned with the font files in `public/assets/fonts/`.

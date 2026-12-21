@@ -19,6 +19,22 @@ npm run preview  # preview dist/
    - Put images in `public/assets/` and `public/assets/work/`, fonts in `public/assets/fonts/`.
 3. **Paste `TEMPLATE_PROMPT.md` into OpenCode** from the new project root. It rewrites `src/config/siteConfig.ts`, syncs `:root` tokens in `src/index.css` and asset references, audits components for hardcoded values, and runs `npm run build`.
 
+## Leads, admin panel, and WhatsApp
+
+- **WhatsApp:** `siteConfig.whatsapp.number` is a placeholder (`15550100123`). Replace it with your number (digits only, country code) and edit the prefilled `message`. It drives the floating button and the contact-section CTA.
+- **Contact form:** saves to Supabase table `public.leads`. Without env keys it saves to localStorage as a demo and the success message says so.
+- **Admin panel:** `http://localhost:5173/admin` (or `/admin` on your host, handled by `vercel.json`). Requires Supabase Auth sign-in.
+
+### Supabase setup (new project)
+
+1. Create a project at supabase.com.
+2. SQL Editor → New query → run `supabase/migrations/20261221000000_create_leads.sql`.
+3. Authentication → Providers → Email: turn **off** "Allow new users to sign up". Then Authentication → Users → Add user: create your admin email + password.
+4. Copy `.env.example` to `.env.local` and fill `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable/anon key only).
+5. Rebuild/restart the dev server.
+
+RLS allows anonymous visitors to insert leads only; read/update/delete require an authenticated account. Never use a service role key in a `VITE_*` variable.
+
 ## File map
 
 | Path | Role |
@@ -28,7 +44,12 @@ npm run preview  # preview dist/
 | `src/config/types.ts` | Strict `SiteConfig` type |
 | `src/theme.ts` | Pushes config colours, fonts, SEO meta into the document |
 | `src/index.css` | `@font-face`, default CSS variables, reusable classes, scroll reveal |
-| `src/components/` | `Header`, `Hero`, `ProofStrip`, `Services`, `CaseStudies`, `Process`, `About`, `CTA`, `Footer`, `AssetImage` |
+| `src/components/` | `Header`, `Hero`, `ProofStrip`, `Services`, `CaseStudies`, `Process`, `About`, `CTA`, `Footer`, `AssetImage`, `ContactForm`, `WhatsAppButton`, `AdminPanel` |
+| `src/lib/supabase.ts`, `src/lib/leads.ts` | Optional Supabase client, lead helpers, auth helpers, WhatsApp URL builder, localStorage demo fallback |
+| `supabase/migrations/` | `leads` table, RLS policies, grants |
+| `.env.example` | Supabase env template (no secrets) |
+| `vercel.json` | SPA rewrite so `/admin` loads on static hosting |
+| `docs/superpowers/` | Design + implementation plan for the leads feature |
 | `tailwind.config.js` | Maps Tailwind colour/font tokens to CSS variables |
 | `public/assets/` | Images, fonts, case covers, favicon, `og-preview.jpg` (1200×630 share image) |
 | `brand-intake.md` | Blank fill-in brand sheet matching `siteConfig.ts` |

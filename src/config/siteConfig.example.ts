@@ -242,9 +242,38 @@ export const siteConfig: SiteConfig = {
     titleAccent: 'something', // Italic emphasis word
     titleTail: 'clear.', // Heading after the italic
     body: 'One or two sentences telling the visitor exactly what to send and what happens next.', // CTA paragraph
-    primary: { label: 'Email you@example.com', href: 'mailto:you@example.com' }, // Primary action
+    primary: { label: 'Email you@example.com', href: 'mailto:you@example.com' }, // Primary email action
     secondary: { label: 'Back to work', href: '#work' }, // Secondary action
     note: 'Replace these sample details before launch.', // Small honesty note
+    form: {
+      title: 'Or leave a brief', // Form heading
+      intro: 'One sentence inviting the visitor to send name, email, and project details.', // Form intro
+      nameLabel: 'Name', // Field label
+      namePlaceholder: 'Your name', // Field placeholder
+      emailLabel: 'Email', // Field label
+      emailPlaceholder: 'you@example.com', // Field placeholder
+      messageLabel: 'The brief', // Field label
+      messagePlaceholder: 'What do you need, and by when?', // Field placeholder
+      submit: 'Send inquiry', // Submit button
+      submitting: 'Sending…', // Submit button while in flight
+      successTitle: 'Brief received.', // Success heading
+      successBody: 'What happens next.', // Success body
+      successDemoNote: 'Demo mode: saved in this browser only. Add Supabase keys to store it for real.', // Shown when Supabase env is missing
+      reset: 'Send another', // Reset button on success
+      errorMessage: 'Could not send the brief. Check the fields and try again.', // Generic failure message
+      validation: {
+        name: 'Add your name.', // Inline validation
+        email: 'Add a valid email address.', // Inline validation
+        message: 'Tell me a little more — at least 10 characters.', // Inline validation (matches SQL CHECK)
+      },
+    },
+  },
+
+  whatsapp: {
+    number: '15550100123', // Digits only with country code; placeholder — replace with the real number
+    message: 'Hi — I have a project to discuss.', // Prefilled WhatsApp message
+    ctaLabel: 'WhatsApp me', // Contact-section button label
+    floatingAriaLabel: 'Chat on WhatsApp', // Accessible name for the floating button
   },
 
   footer: {
@@ -266,6 +295,36 @@ export const siteConfig: SiteConfig = {
     sampleLabel: 'Sample brief', // Badge shown when a case study sets isPlaceholder
     openingQuote: '“', // Opening quotation mark used around pull quotes
     closingQuote: '”', // Closing quotation mark
+  },
+
+  admin: {
+    title: 'Admin', // Browser title + header brand line
+    subtitle: 'Private lead inbox. Only signed-in admin accounts can read inquiries.', // Header subtitle
+    loginTitle: 'Sign in', // Login card heading
+    emailLabel: 'Email', // Login field label
+    emailPlaceholder: 'admin@example.com', // Login placeholder
+    passwordLabel: 'Password', // Login field label
+    passwordPlaceholder: 'Your password', // Login placeholder
+    signIn: 'Sign in', // Login button
+    signingIn: 'Signing in…', // Login button while in flight
+    signOut: 'Sign out', // Header button
+    refresh: 'Refresh', // Inbox button
+    inboxTitle: 'Inquiries', // Inbox heading
+    countLabel: 'inquiries', // Count unit next to inbox heading
+    loading: 'Loading inbox…', // Loading state
+    empty: 'No inquiries yet.', // Empty state
+    demoTitle: 'Connect Supabase to open the inbox', // Shown when Supabase env vars are missing
+    demoBody: 'Setup note pointing to README.md.', // Demo-mode body
+    loginError: 'Sign-in failed. Check the email and password, then try again.', // Login failure
+    actionError: 'That action failed. Refresh and try again.', // Update/delete failure
+    statusNew: 'New', // Status badge
+    statusReplied: 'Replied', // Status badge
+    markReplied: 'Mark replied', // Row action
+    reopen: 'Reopen', // Row action
+    delete: 'Delete', // Row action
+    confirmDelete: 'Delete this lead permanently?', // Native confirm prompt
+    dateLabel: 'Received', // Lead date label
+    backToSite: 'Back to site', // Link from admin to home
   },
 };
 

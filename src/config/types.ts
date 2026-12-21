@@ -28,6 +28,67 @@ export interface MetaItem {
   value: string;
 }
 
+export interface WhatsAppConfig {
+  /** Digits only, with country code. Placeholder until replaced. */
+  number: string;
+  message: string;
+  ctaLabel: string;
+  floatingAriaLabel: string;
+}
+
+export interface ContactFormConfig {
+  title: string;
+  intro: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submit: string;
+  submitting: string;
+  successTitle: string;
+  successBody: string;
+  successDemoNote: string;
+  reset: string;
+  errorMessage: string;
+  validation: {
+    name: string;
+    email: string;
+    message: string;
+  };
+}
+
+export interface AdminConfig {
+  title: string;
+  subtitle: string;
+  loginTitle: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  passwordLabel: string;
+  passwordPlaceholder: string;
+  signIn: string;
+  signingIn: string;
+  signOut: string;
+  refresh: string;
+  inboxTitle: string;
+  countLabel: string;
+  loading: string;
+  empty: string;
+  demoTitle: string;
+  demoBody: string;
+  loginError: string;
+  actionError: string;
+  statusNew: string;
+  statusReplied: string;
+  markReplied: string;
+  reopen: string;
+  delete: string;
+  confirmDelete: string;
+  dateLabel: string;
+  backToSite: string;
+}
+
 export interface SiteConfig {
   seo: {
     title: string;
@@ -131,7 +192,9 @@ export interface SiteConfig {
     primary: LinkItem;
     secondary: LinkItem;
     note: string;
+    form: ContactFormConfig;
   };
+  whatsapp: WhatsAppConfig;
   footer: {
     tagline: string;
     socialLabel: string;
@@ -148,4 +211,5 @@ export interface SiteConfig {
     openingQuote: string;
     closingQuote: string;
   };
+  admin: AdminConfig;
 }

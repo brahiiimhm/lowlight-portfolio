@@ -138,6 +138,22 @@
     @apply font-accent font-semibold italic tracking-[-0.02em];
   }
 
+  .field-label {
+    @apply eyebrow mb-2 block;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-border bg-bg px-4 py-3 font-body text-base font-medium text-text transition duration-200 ease-editorial placeholder:text-muted focus:border-accent;
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--color-warm);
+  }
+
+  .btn-sm {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border px-4 py-2 font-body text-sm font-semibold text-text transition duration-300 ease-editorial hover:border-accent hover:text-accent;
+  }
+
   .highlight-out {
     @apply relative inline-block;
     isolation: isolate;

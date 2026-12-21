@@ -122,7 +122,17 @@ Fill this in, or hand it to an AI with `TEMPLATE_PROMPT.md`. Field order matches
 - `ui.sampleLabel`:
 - `ui.openingQuote` / `ui.closingQuote`:
 
-## 14. Assets checklist
+## 14. WhatsApp and leads
+- **WhatsApp number** (`whatsapp.number`, digits only with country code):
+- **Prefilled message** (`whatsapp.message`):
+- **Button label** (`whatsapp.ctaLabel`):
+- **Floating button aria label** (`whatsapp.floatingAriaLabel`):
+- **Contact form copy + validation** (`cta.form.*`): labels, placeholders, submit/submitting, success title/body/demo note, reset, error message, field validation messages.
+- **Admin copy** (`admin.*`): title, subtitle, login labels, inbox labels, statuses, actions, demo notice, confirm delete.
+
+Admin auth and database use Supabase (`supabase/migrations/20261221000000_create_leads.sql` + `.env.example`).
+
+## 15. Assets checklist
 Drop files into `public/assets/` (or `public/assets/work/`):
 - [ ] Hero image / video poster
 - [ ] About portrait or studio frame

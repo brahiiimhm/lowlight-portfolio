@@ -1,4 +1,5 @@
 import siteConfig from './config/siteConfig';
+import { AdminPanel } from './components/AdminPanel';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProofStrip } from './components/ProofStrip';
@@ -8,8 +9,15 @@ import { Process } from './components/Process';
 import { About } from './components/About';
 import { CTA } from './components/CTA';
 import { Footer } from './components/Footer';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 export default function App() {
+  const isAdmin = window.location.pathname.replace(/\/+$/, '') === '/admin';
+
+  if (isAdmin) {
+    return <AdminPanel config={siteConfig} />;
+  }
+
   return (
     <>
       <Header config={siteConfig} />
@@ -23,6 +31,7 @@ export default function App() {
         <CTA config={siteConfig} />
       </main>
       <Footer config={siteConfig} />
+      <WhatsAppButton config={siteConfig} />
     </>
   );
 }
